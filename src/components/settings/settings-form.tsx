@@ -51,7 +51,7 @@ export function SettingsForm({ action, defaults = {} }: { action: (fd: FormData)
         </CardContent>
       </Card>
 
-      <FormActions>
+      <FormActions bleed={false}>
         <Button type="submit" disabled={pending}>{pending ? t("common.saving") : t("settings.save")}</Button>
       </FormActions>
     </form>

@@ -15,10 +15,10 @@ export function NotificationActions({ hasItems }: { hasItems: boolean }) {
   if (!hasItems) return null;
   return (
     <div className="flex gap-2">
-      <Button variant="outline" size="sm" disabled={pending} onClick={() => start(async () => { await markAllRead(); toast.success(t("notifications.markAllRead")); router.refresh(); })}>
+      <Button variant="outline" disabled={pending} onClick={() => start(async () => { await markAllRead(); toast.success(t("notifications.markAllRead")); router.refresh(); })}>
         <Check className="h-4 w-4" /> {t("notifications.markAllRead")}
       </Button>
-      <Button variant="outline" size="sm" className="text-danger" disabled={pending} onClick={() => start(async () => { await clearRead(); toast.success(t("notifications.clearRead")); router.refresh(); })}>
+      <Button variant="outline" className="text-danger" disabled={pending} onClick={() => start(async () => { await clearRead(); toast.success(t("notifications.clearRead")); router.refresh(); })}>
         <Trash2 className="h-4 w-4" /> {t("notifications.clearRead")}
       </Button>
     </div>
