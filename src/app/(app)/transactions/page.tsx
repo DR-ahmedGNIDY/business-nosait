@@ -8,6 +8,7 @@ import { PageHeader, EmptyState } from "@/components/ui/misc";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { ListToolbar } from "@/components/list-toolbar";
 import { TransactionForm } from "@/components/transactions/transaction-form";
 import { TransactionRowActions } from "@/components/transactions/row-actions";
@@ -90,8 +91,8 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       {txns.length === 0 ? (
         <EmptyState icon={<ArrowDownToLine className="h-5 w-5" />} title={t("transactions.empty")} description={t("transactions.emptyDesc")} />
       ) : (
-        <div className="overflow-x-auto">
-          <Table>
+        <>
+          <Table desktopOnly>
             <THead><TR>
               <TH>{t("transactions.reference")}</TH>
               <TH>{t("common.date")}</TH>
@@ -126,7 +127,23 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
               ))}
             </tbody>
           </Table>
-        </div>
+
+          <MobileList>
+            {txns.map((tx: any) => (
+              <ListRow
+                key={tx._id}
+                href={`/transactions/${tx._id}`}
+                title={tx.projectId?.title || tx.subscriptionId?.title || tx.clientId?.name || label("manual", locale)}
+                subtitle={`${tx.referenceNumber || "—"} · ${formatDate(tx.date)} · ${label(tx.method, locale)}`}
+                trailing={<span className="text-sm font-semibold text-success">{formatCurrency(tx.amount)}</span>}
+                meta={label(tx.status || "completed", locale)}
+                actions={
+                  <TransactionRowActions id={String(tx._id)} deleteAction={deleteTransaction.bind(null, String(tx._id))} />
+                }
+              />
+            ))}
+          </MobileList>
+        </>
       )}
     </div>
   );

@@ -1,9 +1,27 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Table({ children, className }: { children: React.ReactNode; className?: string }) {
+/**
+ * Pass `desktopOnly` on list pages that also render a <MobileList>: the table
+ * is then hidden below `lg`, where it would only scroll sideways. Detail pages
+ * with no mobile alternative leave it off so their table still shows.
+ */
+export function Table({
+  children,
+  className,
+  desktopOnly,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  desktopOnly?: boolean;
+}) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border bg-card">
+    <div
+      className={cn(
+        "w-full overflow-x-auto rounded-lg border border-border bg-card",
+        desktopOnly && "hidden lg:block"
+      )}
+    >
       <table className={cn("w-full text-sm", className)}>{children}</table>
     </div>
   );

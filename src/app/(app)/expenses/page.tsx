@@ -5,6 +5,7 @@ import { PageHeader, EmptyState } from "@/components/ui/misc";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { ExpenseForm } from "@/components/expenses/expense-form";
@@ -58,21 +59,41 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             {expenses.length === 0 ? (
               <EmptyState icon={<Receipt className="h-5 w-5" />} title={t("expenses.empty")} description={t("expenses.emptyDesc")} />
             ) : (
-              <Table>
-                <THead><TR><TH>{t("common.title")}</TH><TH>{t("common.category")}</TH><TH>{t("common.amount")}</TH><TH>{t("common.method")}</TH><TH>{t("common.date")}</TH><TH></TH></TR></THead>
-                <tbody>
+              <>
+                <Table desktopOnly>
+                  <THead><TR><TH>{t("common.title")}</TH><TH>{t("common.category")}</TH><TH>{t("common.amount")}</TH><TH>{t("common.method")}</TH><TH>{t("common.date")}</TH><TH></TH></TR></THead>
+                  <tbody>
+                    {expenses.map((e: any) => (
+                      <TR key={e._id}>
+                        <TD className="font-medium">{e.title}{e.recurring && <Badge tone="accent" className="ms-2">{t("expenses.recurring")}</Badge>}</TD>
+                        <TD><Badge>{label(e.category, locale)}</Badge></TD>
+                        <TD className="text-danger">{formatCurrency(e.amount)}</TD>
+                        <TD className="text-muted-foreground">{label(e.method, locale)}</TD>
+                        <TD>{formatDate(e.date)}</TD>
+                        <TD className="text-end"><RowDelete action={deleteExpense.bind(null, String(e._id))} /></TD>
+                      </TR>
+                    ))}
+                  </tbody>
+                </Table>
+
+                <MobileList>
                   {expenses.map((e: any) => (
-                    <TR key={e._id}>
-                      <TD className="font-medium">{e.title}{e.recurring && <Badge tone="accent" className="ms-2">{t("expenses.recurring")}</Badge>}</TD>
-                      <TD><Badge>{label(e.category, locale)}</Badge></TD>
-                      <TD className="text-danger">{formatCurrency(e.amount)}</TD>
-                      <TD className="text-muted-foreground">{label(e.method, locale)}</TD>
-                      <TD>{formatDate(e.date)}</TD>
-                      <TD className="text-end"><RowDelete action={deleteExpense.bind(null, String(e._id))} /></TD>
-                    </TR>
+                    <ListRow
+                      key={e._id}
+                      title={
+                        <span className="flex items-center gap-2">
+                          {e.title}
+                          {e.recurring && <Badge tone="accent">{t("expenses.recurring")}</Badge>}
+                        </span>
+                      }
+                      subtitle={`${label(e.category, locale)} · ${label(e.method, locale)}`}
+                      trailing={<span className="text-sm font-semibold text-danger">{formatCurrency(e.amount)}</span>}
+                      meta={formatDate(e.date)}
+                      actions={<RowDelete action={deleteExpense.bind(null, String(e._id))} />}
+                    />
                   ))}
-                </tbody>
-              </Table>
+                </MobileList>
+              </>
             )}
           </CardContent>
         </Card>

@@ -7,6 +7,7 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { SubRowActions } from "@/components/subscriptions/row-actions";
@@ -55,36 +56,68 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
         <EmptyState icon={<RefreshCw className="h-5 w-5" />} title={t("subscriptions.empty")} description={t("subscriptions.emptyDesc")}
           action={<Link href="/subscriptions/new"><Button><Plus className="h-4 w-4" /> {t("subscriptions.new")}</Button></Link>} />
       ) : (
-        <Table>
-          <THead><TR><TH>{t("subscriptions.service")}</TH><TH>{t("common.client")}</TH><TH>{t("subscriptions.cycle")}</TH><TH>{t("common.amount")}</TH><TH>{t("subscriptions.renewal")}</TH><TH>{t("common.collected")}</TH><TH>{t("common.status")}</TH><TH className="text-end">{t("common.actions")}</TH></TR></THead>
-          <tbody>
+        <>
+          <Table desktopOnly>
+            <THead><TR><TH>{t("subscriptions.service")}</TH><TH>{t("common.client")}</TH><TH>{t("subscriptions.cycle")}</TH><TH>{t("common.amount")}</TH><TH>{t("subscriptions.renewal")}</TH><TH>{t("common.collected")}</TH><TH>{t("common.status")}</TH><TH className="text-end">{t("common.actions")}</TH></TR></THead>
+            <tbody>
+              {subs.map((s: any) => {
+                const d = daysUntil(s.renewalDate);
+                return (
+                  <TR key={s._id}>
+                    <TD className="font-medium">{s.title}</TD>
+                    <TD className="text-muted-foreground">{s.clientId?.name || "—"}</TD>
+                    <TD><Badge tone="accent">{label(s.type, locale)}</Badge></TD>
+                    <TD>{formatCurrency(s.amount)}</TD>
+                    <TD>
+                      {formatDate(s.renewalDate)}
+                      {d !== null && d >= 0 && d <= 30 && <Badge tone={d <= 3 ? "danger" : d <= 7 ? "warning" : "accent"} className="ms-2">{d}d</Badge>}
+                    </TD>
+                    <TD>{s.collected ? <Badge tone="success">{t("common.yes")}</Badge> : <Badge tone="warning">{t("common.no")}</Badge>}</TD>
+                    <TD><StatusBadge status={s.status} /></TD>
+                    <TD>
+                      <SubRowActions
+                        collected={s.collected}
+                        onCollect={collectSubscription.bind(null, String(s._id))}
+                        onRenew={renewSubscription.bind(null, String(s._id))}
+                        onDelete={deleteSubscription.bind(null, String(s._id))}
+                      />
+                    </TD>
+                  </TR>
+                );
+              })}
+            </tbody>
+          </Table>
+
+          <MobileList>
             {subs.map((s: any) => {
               const d = daysUntil(s.renewalDate);
               return (
-                <TR key={s._id}>
-                  <TD className="font-medium">{s.title}</TD>
-                  <TD className="text-muted-foreground">{s.clientId?.name || "—"}</TD>
-                  <TD><Badge tone="accent">{label(s.type, locale)}</Badge></TD>
-                  <TD>{formatCurrency(s.amount)}</TD>
-                  <TD>
-                    {formatDate(s.renewalDate)}
-                    {d !== null && d >= 0 && d <= 30 && <Badge tone={d <= 3 ? "danger" : d <= 7 ? "warning" : "accent"} className="ms-2">{d}d</Badge>}
-                  </TD>
-                  <TD>{s.collected ? <Badge tone="success">{t("common.yes")}</Badge> : <Badge tone="warning">{t("common.no")}</Badge>}</TD>
-                  <TD><StatusBadge status={s.status} /></TD>
-                  <TD>
+                <ListRow
+                  key={s._id}
+                  title={s.title}
+                  subtitle={`${s.clientId?.name || "—"} · ${label(s.type, locale)}`}
+                  trailing={
+                    <span className="flex items-center gap-1.5">
+                      {d !== null && d >= 0 && d <= 30 && (
+                        <Badge tone={d <= 3 ? "danger" : d <= 7 ? "warning" : "accent"}>{d}d</Badge>
+                      )}
+                      <StatusBadge status={s.status} />
+                    </span>
+                  }
+                  meta={`${formatCurrency(s.amount)} · ${formatDate(s.renewalDate)}`}
+                  actions={
                     <SubRowActions
                       collected={s.collected}
                       onCollect={collectSubscription.bind(null, String(s._id))}
                       onRenew={renewSubscription.bind(null, String(s._id))}
                       onDelete={deleteSubscription.bind(null, String(s._id))}
                     />
-                  </TD>
-                </TR>
+                  }
+                />
               );
             })}
-          </tbody>
-        </Table>
+          </MobileList>
+        </>
       )}
     </div>
   );

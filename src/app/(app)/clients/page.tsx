@@ -6,6 +6,8 @@ import { PageHeader, EmptyState, Avatar } from "@/components/ui/misc";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
+import { Pagination } from "@/components/pagination";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { getT } from "@/lib/i18n-server";
@@ -56,7 +58,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
         />
       ) : (
         <>
-          <Table>
+          <Table desktopOnly>
             <THead>
               <TR>
                 <TH>{t("common.client")}</TH>
@@ -85,20 +87,20 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
             </tbody>
           </Table>
 
-          {pages > 1 && (
-            <div className="mt-4 flex items-center justify-center gap-1">
-              {Array.from({ length: pages }).map((_, i) => {
-                const p = i + 1;
-                const params = new URLSearchParams(sp as Record<string, string>);
-                params.set("page", String(p));
-                return (
-                  <Link key={p} href={`/clients?${params}`}>
-                    <Button variant={p === page ? "default" : "outline"} size="sm">{p}</Button>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
+          <MobileList>
+            {clients.map((c: any) => (
+              <ListRow
+                key={c._id}
+                href={`/clients/${c._id}`}
+                leading={<Avatar name={c.name} />}
+                title={c.name}
+                subtitle={c.company || c.email || c.phone || "—"}
+                trailing={<StatusBadge status={c.status} />}
+              />
+            ))}
+          </MobileList>
+
+          <Pagination pathname="/clients" params={sp} page={page} pages={pages} />
         </>
       )}
     </div>

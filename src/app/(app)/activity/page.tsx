@@ -5,6 +5,7 @@ import { PageHeader, EmptyState } from "@/components/ui/misc";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { ListToolbar } from "@/components/list-toolbar";
 import { getT } from "@/lib/i18n-server";
 
@@ -38,7 +39,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
       ) : (
         <Card>
           <div className="overflow-x-auto">
-            <Table>
+            <Table desktopOnly>
               <THead><TR>
                 <TH>Action</TH><TH>Object</TH><TH>Description</TH><TH>User</TH><TH>IP</TH><TH>Date &amp; Time</TH>
               </TR></THead>
@@ -55,6 +56,18 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
                 ))}
               </tbody>
             </Table>
+
+            <MobileList>
+              {items.map((a: any) => (
+                <ListRow
+                  key={a._id}
+                  title={a.description}
+                  subtitle={`${a.entity} · ${a.userName || "—"}`}
+                  trailing={<Badge tone={TONE[a.action] || "muted"}>{a.action}</Badge>}
+                  meta={new Date(a.createdAt).toLocaleString()}
+                />
+              ))}
+            </MobileList>
           </div>
         </Card>
       )}
