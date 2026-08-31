@@ -189,7 +189,8 @@
     "searchPlaceholder": "Search expenses…",
     "empty": "No expenses",
     "emptyDesc": "Add your first expense above.",
-    "recurring": "recurring"
+    "recurring": "recurring",
+    "new": "New expense"
   },
   "transactions": {
     "title": "Transactions",

@@ -3,6 +3,7 @@ import { getT } from "@/lib/i18n-server";
 import { connectDB } from "@/lib/db";
 import { ActivityLog } from "@/models/ActivityLog";
 import { StatCard } from "@/components/dashboard/stat-card";
+import { QuickActions } from "@/components/dashboard/quick-actions";
 import { RevenueChart, ProfitBarChart, CategoryPie } from "@/components/dashboard/charts";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { StatusBadge, Badge } from "@/components/ui/badge";
@@ -28,6 +29,8 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader title={t("dashboard.title")} subtitle={t("dashboard.subtitle")} />
+
+      <QuickActions />
 
       {/* Primary revenue separation */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

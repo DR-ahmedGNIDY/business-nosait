@@ -13,7 +13,9 @@ export function ExpenseForm({ action }: { action: (fd: FormData) => Promise<{ er
   const [pending, start] = useTransition();
   const router = useRouter();
   return (
-    <Card>
+    // The dashboard's "New expense" tile links here; scroll-mt keeps the form
+    // clear of the sticky app bar when the browser jumps to the anchor.
+    <Card id="add-expense" className="scroll-mt-20">
       <CardContent className="pt-6">
         <form
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:items-end"

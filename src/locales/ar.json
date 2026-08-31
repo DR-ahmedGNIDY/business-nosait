@@ -189,7 +189,8 @@
     "searchPlaceholder": "ابحث في المصروفات…",
     "empty": "لا توجد مصروفات",
     "emptyDesc": "أضف أول مصروف بالأعلى.",
-    "recurring": "متكرر"
+    "recurring": "متكرر",
+    "new": "مصروف جديد"
   },
   "transactions": {
     "title": "المعاملات",
