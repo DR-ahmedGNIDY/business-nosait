@@ -193,7 +193,7 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
   );
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <Card>
         <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">

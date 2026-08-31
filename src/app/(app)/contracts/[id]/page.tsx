@@ -34,7 +34,7 @@ export default async function ContractDetail({ params }: { params: Promise<{ id:
   const signUrl = `${appUrl}/sign/${contract.publicId}`;
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
         <Link href="/contracts" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to contracts

@@ -7,6 +7,7 @@ import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { useT } from "@/components/i18n-provider";
+import { hapticWarning } from "@/lib/haptics";
 
 /**
  * Delete control for a list row.
@@ -26,6 +27,7 @@ export function RowDelete({ action }: { action: () => Promise<void> }) {
   function run() {
     start(async () => {
       await action();
+      hapticWarning();
       toast.success(t("common.delete"));
       setConfirming(false);
       router.refresh();

@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   await connectDB();
   const settings = await Settings.findOne().lean<any>();
   return (
-    <div className="animate-fade-in mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl">
       <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
       <SettingsForm action={saveSettings} defaults={settings ? JSON.parse(JSON.stringify(settings)) : {}} />
     </div>

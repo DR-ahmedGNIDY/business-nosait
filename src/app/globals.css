@@ -111,7 +111,10 @@
 
 @layer components {
   .card {
-    @apply rounded-lg border border-border bg-card text-card-foreground shadow-card;
+    /* Native surfaces are separated by edges, not drop shadows — a lifted card
+       on a phone reads as web chrome. The shadow returns on desktop, where the
+       depth cue helps against a wide background. */
+    @apply rounded-lg border border-border bg-card text-card-foreground lg:shadow-card;
   }
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
@@ -119,6 +122,50 @@
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
     @apply rounded-full bg-border;
+  }
+}
+
+/*
+  Respect the OS "reduce motion" setting. The app leans on movement — sheets
+  slide, buttons scale on press, pages fade in — so without this it ignores a
+  preference that exists partly for people who get motion sickness from it.
+  Durations are near-zero rather than `none` so animation end events still fire.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Route enter animation. Sub-pages slide in from the trailing edge the way a
+     pushed screen does on iOS; the direction flips under RTL. */
+  .page-enter {
+    animation: page-enter 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateX(var(--page-enter-from, 12px));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  [dir="rtl"] .page-enter {
+    --page-enter-from: -12px;
+  }
+  @media (min-width: 1024px) {
+    /* On desktop a horizontal push reads as a glitch, so fade only. */
+    .page-enter {
+      --page-enter-from: 0px;
+    }
   }
 }
 

@@ -14,7 +14,7 @@ export default async function NewProjectPage({ searchParams }: { searchParams: P
   const clients = JSON.parse(JSON.stringify(await Client.find().select("name").sort({ name: 1 }).lean()));
 
   return (
-    <div className="animate-fade-in mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl">
       <Link href="/projects" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Back to projects
       </Link>

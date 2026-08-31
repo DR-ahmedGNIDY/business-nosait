@@ -37,7 +37,7 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
   const expiredCount = all.filter((s: any) => s.status === "expired").length;
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("subscriptions.title")} subtitle={t("subscriptions.subtitle")}>
         <ExportMenu entity="subscriptions" params={sp} />
         <Link href="/subscriptions/new"><Button><Plus className="h-4 w-4" /> {t("subscriptions.new")}</Button></Link>

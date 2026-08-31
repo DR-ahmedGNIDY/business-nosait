@@ -36,7 +36,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
   const pages = Math.ceil(total / perPage);
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHeader title={t("clients.title")} subtitle={t("clients.count", { count: total })}>
         <ExportMenu entity="clients" params={sp} />
         <Link href="/clients/new">

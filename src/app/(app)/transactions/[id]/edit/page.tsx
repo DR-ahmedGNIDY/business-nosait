@@ -20,7 +20,7 @@ export default async function EditTransactionPage({ params }: { params: Promise<
   if (!tx) notFound();
 
   return (
-    <div className="animate-fade-in mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-4">
       <Link href={`/transactions/${id}`}><Button variant="ghost" size="sm"><ArrowLeft className="h-4 w-4" /> Back</Button></Link>
       <PageHeader title={`Edit ${tx.referenceNumber || "transaction"}`} subtitle="Amounts and status re-sync collected balances automatically." />
       <EditTransactionForm

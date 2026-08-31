@@ -46,7 +46,7 @@ export default async function TransactionDetail({ params }: { params: Promise<{ 
   ];
 
   return (
-    <div className="animate-fade-in mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <Link href="/transactions"><Button variant="ghost" size="sm"><ArrowLeft className="h-4 w-4" /> {t("common.back")}</Button></Link>
         <div className="flex gap-2">

@@ -54,7 +54,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
   const byMethod = PAYMENT_METHOD.map((m) => ({ m, total: completedAll.filter((t: any) => t.method === m).reduce((s, t: any) => s + t.amount, 0) }));
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("transactions.title")} subtitle={t("transactions.subtitle")}>
         <ExportMenu entity="transactions" params={sp} />
       </PageHeader>

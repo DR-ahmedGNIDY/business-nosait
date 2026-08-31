@@ -33,7 +33,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
   const progress = project.price ? Math.round((project.paidAmount / project.price) * 100) : 0;
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <Card>
         <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>

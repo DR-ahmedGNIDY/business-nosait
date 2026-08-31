@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Check, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/components/i18n-provider";
+import { hapticSuccess, hapticWarning } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 export function SubRowActions({
@@ -28,7 +29,7 @@ export function SubRowActions({
   const run = (fn: () => Promise<any>, msg: string) => start(async () => {
     const r = await fn();
     if (r?.error) toast.error(r.error);
-    else { toast.success(msg); router.refresh(); }
+    else { hapticSuccess(); toast.success(msg); router.refresh(); }
   });
 
   const size = stacked ? "default" : "sm";
@@ -45,7 +46,7 @@ export function SubRowActions({
         <RefreshCw className="h-4 w-4" /> {t("subscriptions.renew")}
       </Button>
       <Button variant="ghost" size={size} className={cn("text-danger", item)} disabled={pending}
-        onClick={() => start(async () => { await onDelete(); toast.success(t("common.delete")); router.refresh(); })}>
+        onClick={() => start(async () => { await onDelete(); hapticWarning(); toast.success(t("common.delete")); router.refresh(); })}>
         <Trash2 className="h-4 w-4" /> {stacked && t("common.delete")}
       </Button>
     </div>

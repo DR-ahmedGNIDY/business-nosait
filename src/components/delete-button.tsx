@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { useT } from "@/components/i18n-provider";
+import { hapticWarning } from "@/lib/haptics";
 
 /**
  * Destructive action for a detail page.
@@ -37,6 +38,8 @@ export function DeleteButton({
       if (res?.error) {
         toast.error(res.error);
         setConfirming(false);
+      } else {
+        hapticWarning();
       }
       // On success the server action redirects, so there is nothing to reset.
     });

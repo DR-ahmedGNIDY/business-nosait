@@ -21,7 +21,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   const defaults = JSON.parse(JSON.stringify({ ...project, clientId: String(project.clientId) }));
 
   return (
-    <div className="animate-fade-in mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl">
       <Link href={`/projects/${id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Back to project
       </Link>

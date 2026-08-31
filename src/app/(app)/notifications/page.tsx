@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
   const unread = items.filter((n: any) => !n.read).length;
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("notifications.title")} subtitle={t("notifications.summary", { unread, total: items.length })}>
         <NotificationActions hasItems={items.length > 0} />
       </PageHeader>

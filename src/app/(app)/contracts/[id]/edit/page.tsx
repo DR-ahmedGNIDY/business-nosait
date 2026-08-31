@@ -25,7 +25,7 @@ export default async function EditContractPage({ params }: { params: Promise<{ i
   const defaults = JSON.parse(JSON.stringify({ ...contract, clientId: String(contract.clientId), projectId: contract.projectId ? String(contract.projectId) : "" }));
 
   return (
-    <div className="animate-fade-in mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl">
       <Link href={`/contracts/${id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Back to contract
       </Link>

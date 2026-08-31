@@ -26,7 +26,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   const items = await ActivityLog.find(filter).sort({ createdAt: -1 }).limit(300).lean();
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("activity.title")} subtitle={t("activity.subtitle")} />
 
       <ListToolbar

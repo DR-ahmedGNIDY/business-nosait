@@ -8,6 +8,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { Avatar } from "@/components/ui/misc";
 import { NotificationsBell } from "./notifications-bell";
 import { GlobalSearch } from "./global-search";
+import { HeaderTitle, useTitleCollapsed } from "./collapsing-title";
 
 /**
  * App bar.
@@ -23,23 +24,25 @@ export function Header() {
   const { data: session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const collapsed = useTitleCollapsed();
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-card/80 pt-safe-top backdrop-blur print:hidden">
       <div className="flex h-14 items-center gap-3 px-4 lg:h-16 lg:px-6">
-        {/* Brand — mobile only; on desktop the sidebar already shows it. */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
+        {/* Mobile: the brand gives way to the page title once the large title
+            scrolls under the app bar, the way an iOS navigation bar does. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 lg:hidden">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
             N
           </div>
-          <p className="text-sm font-bold">{t("brand.name")}</p>
+          {collapsed ? <HeaderTitle /> : <p className="truncate text-sm font-bold">{t("brand.name")}</p>}
         </div>
 
         {/* Desktop: a wide search field. Mobile: a single icon button. */}
         <button
           onClick={() => setSearchOpen(true)}
           aria-label={t("common.search")}
-          className="ms-auto flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90 lg:ms-0 lg:h-9 lg:w-full lg:max-w-md lg:justify-start lg:gap-2 lg:rounded-md lg:border lg:border-border lg:bg-surface lg:px-3 lg:text-sm lg:text-muted-foreground lg:transition-colors lg:hover:border-primary/40"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform active:scale-90 lg:ms-0 lg:h-9 lg:w-full lg:max-w-md lg:justify-start lg:gap-2 lg:rounded-md lg:border lg:border-border lg:bg-surface lg:px-3 lg:text-sm lg:text-muted-foreground lg:transition-colors lg:hover:border-primary/40"
         >
           <Search className="h-5 w-5 lg:h-4 lg:w-4" />
           <span className="hidden lg:inline">{t("header.searchPlaceholder")}</span>

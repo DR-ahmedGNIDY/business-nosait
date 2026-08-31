@@ -38,7 +38,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
   const byCategory = Object.entries(all.reduce((acc: Record<string, number>, e: any) => { acc[e.category] = (acc[e.category] || 0) + e.amount; return acc; }, {})).map(([name, value]) => ({ name: label(name, locale), value }));
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("expenses.title")} subtitle={t("expenses.subtitle")}>
         <ExportMenu entity="expenses" params={sp} />
       </PageHeader>

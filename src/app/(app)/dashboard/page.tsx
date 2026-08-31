@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("dashboard.title")} subtitle={t("dashboard.subtitle")} />
 
       {/* Primary revenue separation */}

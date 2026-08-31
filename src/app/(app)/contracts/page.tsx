@@ -25,7 +25,7 @@ export default async function ContractsPage({ searchParams }: { searchParams: Pr
   const contracts = await Contract.find(filter).sort({ createdAt: -1 }).populate("clientId", "name").lean();
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHeader title={t("contracts.title")} subtitle={t("contracts.count", { count: contracts.length })}>
         <Link href="/contracts/new"><Button><Plus className="h-4 w-4" /> {t("contracts.new")}</Button></Link>
       </PageHeader>

@@ -31,17 +31,17 @@ export default function LoginPage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-8 lg:hidden">
+      <div className="mb-10 lg:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-lg font-bold text-white">N</div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-white">N</div>
           <p className="text-lg font-bold">Nosait Business</p>
         </div>
       </div>
-      <h1 className="text-2xl font-bold">Sign in</h1>
+      <h1 className="text-3xl font-bold lg:text-2xl">Sign in</h1>
       <p className="mt-1 text-sm text-muted-foreground">Enter your credentials to access your workspace.</p>
 
-      <Card className="mt-6">
-        <CardContent className="pt-6">
+      <Card className="mt-6 border-0 bg-transparent lg:border lg:bg-card">
+        <CardContent className="px-0 pt-6 lg:px-6">
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
               <Label htmlFor="email">Email</Label>
@@ -51,7 +51,7 @@ export default function LoginPage() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" size="lg" className="w-full" disabled={loading}>
               {loading ? "Signing in…" : "Sign in"}
             </Button>
           </form>

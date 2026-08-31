@@ -20,7 +20,7 @@ export default async function ReportsPage() {
   const net = data.projectsCollected + data.subsCollected - data.totalExpenses;
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="space-y-6">
       <PageHeader title={t("reports.title")} subtitle={t("reports.subtitle")}>
         <ReportExport />
       </PageHeader>

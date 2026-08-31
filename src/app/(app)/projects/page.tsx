@@ -30,7 +30,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const totalCollected = projects.reduce((s: number, p: any) => s + (p.paidAmount || 0), 0);
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHeader title={t("projects.title")} subtitle={t("projects.summary", { count: projects.length, collected: formatCurrency(totalCollected), total: formatCurrency(totalValue) })}>
         <ExportMenu entity="projects" params={sp} />
         <Link href="/projects/new"><Button><Plus className="h-4 w-4" /> {t("projects.new")}</Button></Link>

@@ -21,8 +21,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
         <p className="relative z-10 text-xs text-white/40">© {new Date().getFullYear()} Nosait Business</p>
       </div>
-      <div className="flex items-center justify-center bg-surface p-6">
-        <div className="w-full max-w-sm">{children}</div>
+      {/* Mobile fills the screen top-to-bottom and clears the notch and home
+          indicator; desktop keeps the centred card beside the brand panel. */}
+      <div className="flex flex-col bg-surface px-6 pb-safe-bottom pt-safe-top lg:items-center lg:justify-center lg:p-6">
+        <div className="flex w-full flex-1 flex-col justify-center py-8 lg:max-w-sm lg:flex-none lg:py-0">
+          {children}
+        </div>
       </div>
     </div>
   );
