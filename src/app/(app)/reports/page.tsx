@@ -39,7 +39,7 @@ export default async function ReportsPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.topClients")}</CardTitle><a href="/api/reports/export?type=top-clients" className="text-xs text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
+          <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.topClients")}</CardTitle><a href="/api/reports/export?type=top-clients" className="-me-2 flex min-h-touch items-center px-2 text-xs font-medium text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
           <CardContent>
             <Table>
               <THead><TR><TH>{t("common.client")}</TH><TH>{t("nav.projects")}</TH><TH>{t("common.collected")}</TH></TR></THead>
@@ -53,7 +53,7 @@ export default async function ReportsPage() {
         </Card>
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.outstanding")}</CardTitle><a href="/api/reports/export?type=outstanding" className="text-xs text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
+          <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.outstanding")}</CardTitle><a href="/api/reports/export?type=outstanding" className="-me-2 flex min-h-touch items-center px-2 text-xs font-medium text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
           <CardContent>
             <Table>
               <THead><TR><TH>{t("nav.projects")}</TH><TH>{t("common.client")}</TH><TH>{t("common.remaining")}</TH></TR></THead>
@@ -70,7 +70,7 @@ export default async function ReportsPage() {
       </div>
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.upcomingRenewals")}</CardTitle><a href="/api/reports/export?type=renewals" className="text-xs text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
+        <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.upcomingRenewals")}</CardTitle><a href="/api/reports/export?type=renewals" className="-me-2 flex min-h-touch items-center px-2 text-xs font-medium text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
         <CardContent>
           <Table desktopOnly>
             <THead><TR><TH>{t("subscriptions.service")}</TH><TH>{t("common.client")}</TH><TH>{t("common.amount")}</TH><TH>{t("subscriptions.renewal")}</TH><TH>{t("common.date")}</TH></TR></THead>
