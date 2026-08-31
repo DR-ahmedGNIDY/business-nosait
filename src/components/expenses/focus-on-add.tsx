@@ -10,12 +10,11 @@ import { useSearchParams } from "next/navigation";
  * A `#add-expense` fragment does not survive the App Router — it is dropped on
  * hydration — hence a query param, which does.
  *
- * The scroll has to wait for the route enter animation: while `.page-enter` is
- * still running its translateX, scrollIntoView computes against a transformed
- * ancestor and lands on the wrong offset (in practice, it did not scroll at
- * all). Awaiting that one element's animations is precise, and only its own —
- * `document.getAnimations()` would include infinite ones like the skeleton
- * pulse and never settle.
+ * The scroll is deliberately instant. `behavior: "smooth"` is a no-op in some
+ * engines (measured: it left the page at scrollY 0 while `behavior: "auto"`
+ * moved it correctly), and a button labelled "New expense" should land on the
+ * form rather than animate towards it. Two frames of delay let the freshly
+ * navigated route lay out before the offset is measured.
  */
 export function FocusOnAdd({ targetId }: { targetId: string }) {
   const params = useSearchParams();
@@ -23,29 +22,18 @@ export function FocusOnAdd({ targetId }: { targetId: string }) {
 
   useEffect(() => {
     if (!wants) return;
-    let cancelled = false;
-
-    async function run() {
-      const el = document.getElementById(targetId);
-      if (!el) return;
-
-      const host = el.closest<HTMLElement>(".page-enter");
-      const running = host?.getAnimations?.() ?? [];
-      // Never block on the animation for longer than it should ever take.
-      await Promise.race([
-        Promise.allSettled(running.map((a) => a.finished)),
-        new Promise((r) => setTimeout(r, 500)),
-      ]);
-      if (cancelled) return;
-
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      el.querySelector<HTMLInputElement>("input, select, textarea")?.focus({ preventScroll: true });
-    }
-
-    run();
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        el.scrollIntoView({ block: "start" });
+        el.querySelector<HTMLInputElement>("input, select, textarea")?.focus({ preventScroll: true });
+      });
+    });
     return () => {
-      cancelled = true;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
     };
   }, [wants, targetId]);
 
