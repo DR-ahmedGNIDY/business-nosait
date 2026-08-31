@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge, Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/misc";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { PaymentForm } from "@/components/projects/payment-form";
 import { DeleteButton } from "@/components/delete-button";
 import { deleteProject, addPayment } from "../actions";
@@ -76,7 +77,8 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
           {payments.length === 0 ? (
             <EmptyState title="No payments yet" description="Record a payment above to update the collected amount." />
           ) : (
-            <Table>
+            <>
+            <Table desktopOnly>
               <THead><TR><TH>Amount</TH><TH>Method</TH><TH>Status</TH><TH>Date</TH><TH>Note</TH></TR></THead>
               <tbody>
                 {payments.map((p: any) => (
@@ -90,6 +92,21 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
                 ))}
               </tbody>
             </Table>
+            <MobileList>
+              {payments.map((p: any) => (
+                <ListRow
+                  key={String(p._id)}
+                  title={formatCurrency(p.amount)}
+                  subtitle={`${p.method} · ${formatDate(p.date)}${p.note ? ` · ${p.note}` : ""}`}
+                  trailing={
+                    <Badge tone={(p.status || "completed") === "completed" ? "success" : p.status === "pending" ? "warning" : "danger"}>
+                      {p.status || "completed"}
+                    </Badge>
+                  }
+                />
+              ))}
+            </MobileList>
+            </>
           )}
         </CardContent>
       </Card>

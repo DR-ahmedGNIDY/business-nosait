@@ -15,6 +15,7 @@ import { StatusBadge, Badge } from "@/components/ui/badge";
 import { Avatar, EmptyState } from "@/components/ui/misc";
 import { Tabs } from "@/components/ui/tabs";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { DeleteButton } from "@/components/delete-button";
 import { deleteClient } from "../actions";
@@ -44,7 +45,8 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
   const ProjectsTab = projects.length === 0 ? (
     <EmptyState title="No projects" description="This client has no projects yet." action={<Link href={`/projects/new?clientId=${id}`}><Button size="sm"><Plus className="h-4 w-4" /> Add project</Button></Link>} />
   ) : (
-    <Table>
+    <>
+    <Table desktopOnly>
       <THead><TR><TH>Project</TH><TH>Price</TH><TH>Paid</TH><TH>Remaining</TH><TH>Status</TH></TR></THead>
       <tbody>
         {projects.map((p: any) => (
@@ -58,12 +60,26 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
         ))}
       </tbody>
     </Table>
+    <MobileList>
+      {projects.map((p: any) => (
+        <ListRow
+          key={p._id}
+          href={`/projects/${p._id}`}
+          title={p.title}
+          subtitle={`${formatCurrency(p.paidAmount)} paid · ${formatCurrency(p.remainingAmount)} remaining`}
+          trailing={<StatusBadge status={p.status} />}
+          meta={formatCurrency(p.price)}
+        />
+      ))}
+    </MobileList>
+    </>
   );
 
   const SubsTab = subs.length === 0 ? (
     <EmptyState title="No subscriptions" description="No recurring services for this client." />
   ) : (
-    <Table>
+    <>
+    <Table desktopOnly>
       <THead><TR><TH>Service</TH><TH>Type</TH><TH>Amount</TH><TH>Renewal</TH><TH>Status</TH></TR></THead>
       <tbody>
         {subs.map((s: any) => (
@@ -77,12 +93,25 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
         ))}
       </tbody>
     </Table>
+    <MobileList>
+      {subs.map((s: any) => (
+        <ListRow
+          key={s._id}
+          title={s.title}
+          subtitle={`${s.type} · renews ${formatDate(s.renewalDate)}`}
+          trailing={<StatusBadge status={s.status} />}
+          meta={formatCurrency(s.amount)}
+        />
+      ))}
+    </MobileList>
+    </>
   );
 
   const ContractsTab = contracts.length === 0 ? (
     <EmptyState title="No contracts" description="No contracts created for this client." action={<Link href={`/contracts/new?clientId=${id}`}><Button size="sm"><Plus className="h-4 w-4" /> New contract</Button></Link>} />
   ) : (
-    <Table>
+    <>
+    <Table desktopOnly>
       <THead><TR><TH>Contract</TH><TH>Value</TH><TH>Status</TH><TH>Created</TH></TR></THead>
       <tbody>
         {contracts.map((c: any) => (
@@ -95,6 +124,19 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
         ))}
       </tbody>
     </Table>
+    <MobileList>
+      {contracts.map((c: any) => (
+        <ListRow
+          key={c._id}
+          href={`/contracts/${c._id}`}
+          title={c.title}
+          subtitle={`${c.contractNumber} · ${formatDate(c.createdAt)}`}
+          trailing={<StatusBadge status={c.status} />}
+          meta={formatCurrency(c.value)}
+        />
+      ))}
+    </MobileList>
+    </>
   );
 
   const PaymentsTab = (
@@ -102,7 +144,8 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
       {projects.flatMap((p: any) => (p.payments || []).map((pay: any, i: number) => ({ ...pay, project: p.title, key: `${p._id}-${i}` }))).length === 0 ? (
         <EmptyState title="No payments" description="Payments recorded on projects appear here." />
       ) : (
-        <Table>
+        <>
+        <Table desktopOnly>
           <THead><TR><TH>Project</TH><TH>Amount</TH><TH>Method</TH><TH>Date</TH></TR></THead>
           <tbody>
             {projects.flatMap((p: any) => (p.payments || []).map((pay: any, i: number) => (
@@ -115,6 +158,17 @@ export default async function ClientProfile({ params }: { params: Promise<{ id: 
             )))}
           </tbody>
         </Table>
+        <MobileList>
+          {projects.flatMap((p: any) => (p.payments || []).map((pay: any, i: number) => (
+            <ListRow
+              key={`${p._id}-${i}`}
+              title={p.title}
+              subtitle={`${pay.method} · ${formatDate(pay.date)}`}
+              trailing={<span className="text-sm font-semibold text-success">{formatCurrency(pay.amount)}</span>}
+            />
+          )))}
+        </MobileList>
+        </>
       )}
     </div>
   );

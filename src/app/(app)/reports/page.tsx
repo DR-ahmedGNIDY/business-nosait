@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/misc";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
+import { MobileList, ListRow } from "@/components/ui/data-list";
 import { Badge } from "@/components/ui/badge";
 import { RevenueChart, ProfitBarChart } from "@/components/dashboard/charts";
 import { ReportExport } from "@/components/reports/report-export";
@@ -71,7 +72,7 @@ export default async function ReportsPage() {
       <Card>
         <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.upcomingRenewals")}</CardTitle><a href="/api/reports/export?type=renewals" className="text-xs text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
         <CardContent>
-          <Table>
+          <Table desktopOnly>
             <THead><TR><TH>{t("subscriptions.service")}</TH><TH>{t("common.client")}</TH><TH>{t("common.amount")}</TH><TH>{t("subscriptions.renewal")}</TH><TH>{t("common.date")}</TH></TR></THead>
             <tbody>
               {data.upcomingRenewals.length === 0 ? (
@@ -87,6 +88,21 @@ export default async function ReportsPage() {
               ))}
             </tbody>
           </Table>
+          {data.upcomingRenewals.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted-foreground lg:hidden">{t("reports.nothingDue60")}</p>
+          ) : (
+            <MobileList>
+              {data.upcomingRenewals.map((r, i) => (
+                <ListRow
+                  key={i}
+                  title={r.title}
+                  subtitle={`${r.client} · ${formatDate(r.renewalDate)}`}
+                  trailing={<Badge tone={(r.days || 0) <= 7 ? "danger" : (r.days || 0) <= 30 ? "warning" : "accent"}>{r.days}d</Badge>}
+                  meta={formatCurrency(r.amount)}
+                />
+              ))}
+            </MobileList>
+          )}
         </CardContent>
       </Card>
     </div>
