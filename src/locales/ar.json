@@ -20,7 +20,12 @@
     "settings": "الإعدادات",
     "premium": "مساحة عمل مميّزة",
     "premiumSub": "كل الوحدات مفعّلة.",
-    "activity": "سجل النشاط"
+    "activity": "سجل النشاط",
+    "more": "المزيد",
+    "menu": "القائمة",
+    "account": "الحساب",
+    "close": "إغلاق",
+    "quickActions": "إجراءات سريعة"
   },
   "common": {
     "save": "حفظ",

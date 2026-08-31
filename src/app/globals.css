@@ -39,6 +39,16 @@
     --ring: 214 89% 52%;
 
     --radius: 0.75rem;
+
+    /* Device safe areas (notch / home indicator). Resolve to 0px on desktop
+       and on any browser without viewport-fit=cover. */
+    --sa-top: env(safe-area-inset-top, 0px);
+    --sa-bottom: env(safe-area-inset-bottom, 0px);
+    --sa-left: env(safe-area-inset-left, 0px);
+    --sa-right: env(safe-area-inset-right, 0px);
+
+    /* Height of the mobile bottom tab bar, excluding the safe area. */
+    --tabbar-h: 3.75rem;
   }
 
   .dark {
@@ -80,6 +90,18 @@
   body {
     @apply bg-surface text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
+    /* Native-app touch behaviour: no grey flash on tap, no rubber-band scroll
+       chaining to the browser UI, and no 300ms click delay. */
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Long-press on a row should feel like a list, not like selecting a document. */
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
   }
   /* RTL support */
   [dir="rtl"] .flip-rtl {

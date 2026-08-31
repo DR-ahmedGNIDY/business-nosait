@@ -20,7 +20,12 @@
     "settings": "Settings",
     "premium": "Premium workspace",
     "premiumSub": "All modules unlocked.",
-    "activity": "Activity Log"
+    "activity": "Activity Log",
+    "more": "More",
+    "menu": "Menu",
+    "account": "Account",
+    "close": "Close",
+    "quickActions": "Quick actions"
   },
   "common": {
     "save": "Save",

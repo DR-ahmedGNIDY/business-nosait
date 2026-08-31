@@ -35,3 +35,22 @@ export const NAV: NavItem[] = [
 ];
 
 export const NAV_GROUPS = ["Overview", "Manage", "Finance", "System"];
+
+/**
+ * The four destinations that get a slot in the mobile bottom tab bar. A fifth
+ * "More" tab is appended by the tab bar itself and opens a sheet holding
+ * everything in `SECONDARY_NAV`.
+ *
+ * Keep this at four — five items plus "More" is where labels start truncating
+ * on a 360px screen.
+ */
+export const PRIMARY_NAV_KEYS = ["dashboard", "clients", "projects", "transactions"] as const;
+
+export const PRIMARY_NAV: NavItem[] = PRIMARY_NAV_KEYS.map(
+  (key) => NAV.find((n) => n.key === key)!
+);
+
+/** Everything that did not fit in the tab bar, in sidebar order. */
+export const SECONDARY_NAV: NavItem[] = NAV.filter(
+  (n) => !PRIMARY_NAV_KEYS.includes(n.key as (typeof PRIMARY_NAV_KEYS)[number])
+);

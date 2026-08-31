@@ -17,3 +17,6 @@ out
 .DS_Store
 .vercel
 tsconfig.tsbuildinfo
+
+# Claude Code local dev config
+.claude/

@@ -28,6 +28,20 @@ const config: Config = {
         warning: "hsl(var(--warning))",
         danger: "hsl(var(--danger))",
       },
+      spacing: {
+        /* Safe-area utilities: pt-safe-top, pb-safe-bottom, … */
+        "safe-top": "var(--sa-top)",
+        "safe-bottom": "var(--sa-bottom)",
+        "safe-left": "var(--sa-left)",
+        "safe-right": "var(--sa-right)",
+        /* Bottom tab bar height incl. the home-indicator inset. */
+        tabbar: "calc(var(--tabbar-h) + var(--sa-bottom))",
+      },
+      minHeight: {
+        /* iOS HIG 44pt / Material 48dp minimum touch target. */
+        touch: "44px",
+      },
+      minWidth: { touch: "44px" },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 4px)",
@@ -41,8 +55,15 @@ const config: Config = {
       fontFamily: { sans: ["var(--font-sans)", "system-ui", "sans-serif"] },
       keyframes: {
         "fade-in": { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        "sheet-in": { from: { transform: "translateY(100%)" }, to: { transform: "translateY(0)" } },
+        "overlay-in": { from: { opacity: "0" }, to: { opacity: "1" } },
       },
-      animation: { "fade-in": "fade-in 0.3s ease-out" },
+      animation: {
+        "fade-in": "fade-in 0.3s ease-out",
+        /* iOS-style sheet: fast out of the gate, settles softly. */
+        "sheet-in": "sheet-in 0.28s cubic-bezier(0.32, 0.72, 0, 1)",
+        "overlay-in": "overlay-in 0.2s ease-out",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

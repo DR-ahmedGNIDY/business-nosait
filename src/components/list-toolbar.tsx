@@ -45,7 +45,7 @@ export function ListToolbar({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={placeholder}
-          className="h-10 w-full rounded-md border border-input bg-card text-sm shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3"
+          className="h-11 w-full rounded-md border border-input bg-card text-base shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ltr:pl-9 ltr:pr-3 rtl:pr-9 rtl:pl-3 lg:h-10 lg:text-sm"
         />
       </div>
       {filters.map((f) => (

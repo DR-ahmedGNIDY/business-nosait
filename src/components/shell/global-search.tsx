@@ -51,7 +51,7 @@ export function GlobalSearch({ onClose }: { onClose: () => void }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={t("search.placeholder")}
-            className="h-12 flex-1 bg-transparent text-sm outline-none"
+            className="h-12 flex-1 bg-transparent text-base outline-none lg:text-sm"
           />
           <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">ESC</kbd>
         </div>
