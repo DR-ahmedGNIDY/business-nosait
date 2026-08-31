@@ -19,8 +19,8 @@ export default async function NewContractPage({ searchParams }: { searchParams: 
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href="/contracts" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> Back to contracts
+      <Link href="/contracts" className="-ms-2 mb-2 inline-flex min-h-touch items-center gap-1 px-2 text-sm text-muted-foreground transition-colors active:text-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> Back to contracts
       </Link>
       <PageHeader title="New contract" subtitle="Pick a template — the terms are generated automatically." />
       <ContractForm action={createContract} clients={JSON.parse(JSON.stringify(clients))} business={settings?.businessName} defaults={{ clientId: sp.clientId }} />

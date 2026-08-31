@@ -26,8 +26,8 @@ export default async function EditContractPage({ params }: { params: Promise<{ i
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link href={`/contracts/${id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> Back to contract
+      <Link href={`/contracts/${id}`} className="-ms-2 mb-2 inline-flex min-h-touch items-center gap-1 px-2 text-sm text-muted-foreground transition-colors active:text-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" /> Back to contract
       </Link>
       <PageHeader title="Edit contract" subtitle={contract.contractNumber} />
       <ContractForm action={updateContract.bind(null, id)} clients={JSON.parse(JSON.stringify(clients))} business={settings?.businessName} defaults={defaults} submitLabel="Update contract" />
