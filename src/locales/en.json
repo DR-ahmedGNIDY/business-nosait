@@ -213,7 +213,8 @@
     "monthlyRevenue": "Monthly Revenue",
     "noOutstanding": "No outstanding payments",
     "nothingDue60": "Nothing due in 60 days",
-    "exportCsv": "Export CSV"
+    "exportCsv": "Export CSV",
+    "projectCount": "{count} projects"
   },
   "notifications": {
     "title": "Notifications",

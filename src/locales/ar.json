@@ -213,7 +213,8 @@
     "monthlyRevenue": "الإيراد الشهري",
     "noOutstanding": "لا توجد مدفوعات مستحقة",
     "nothingDue60": "لا شيء مستحق خلال 60 يومًا",
-    "exportCsv": "تصدير CSV"
+    "exportCsv": "تصدير CSV",
+    "projectCount": "{count} مشاريع"
   },
   "notifications": {
     "title": "الإشعارات",

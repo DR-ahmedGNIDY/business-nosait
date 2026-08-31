@@ -41,7 +41,7 @@ export default async function ReportsPage() {
         <Card>
           <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.topClients")}</CardTitle><a href="/api/reports/export?type=top-clients" className="-me-2 flex min-h-touch items-center px-2 text-xs font-medium text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
           <CardContent>
-            <Table>
+            <Table desktopOnly>
               <THead><TR><TH>{t("common.client")}</TH><TH>{t("nav.projects")}</TH><TH>{t("common.collected")}</TH></TR></THead>
               <tbody>
                 {data.topClients.map((c, i) => (
@@ -49,13 +49,23 @@ export default async function ReportsPage() {
                 ))}
               </tbody>
             </Table>
+            <MobileList className="border-0">
+              {data.topClients.map((c, i) => (
+                <ListRow
+                  key={i}
+                  title={c.name}
+                  subtitle={t("reports.projectCount", { count: c.projects })}
+                  trailing={<span className="text-sm font-semibold text-success">{formatCurrency(c.collected)}</span>}
+                />
+              ))}
+            </MobileList>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex-row items-center justify-between"><CardTitle>{t("reports.outstanding")}</CardTitle><a href="/api/reports/export?type=outstanding" className="-me-2 flex min-h-touch items-center px-2 text-xs font-medium text-primary hover:underline">{t("reports.exportCsv")}</a></CardHeader>
           <CardContent>
-            <Table>
+            <Table desktopOnly>
               <THead><TR><TH>{t("nav.projects")}</TH><TH>{t("common.client")}</TH><TH>{t("common.remaining")}</TH></TR></THead>
               <tbody>
                 {data.outstanding.length === 0 ? (
@@ -65,6 +75,20 @@ export default async function ReportsPage() {
                 ))}
               </tbody>
             </Table>
+            {data.outstanding.length === 0 ? (
+              <p className="py-6 text-center text-sm text-muted-foreground lg:hidden">{t("reports.noOutstanding")}</p>
+            ) : (
+              <MobileList className="border-0">
+                {data.outstanding.map((o, i) => (
+                  <ListRow
+                    key={i}
+                    title={o.title}
+                    subtitle={o.client}
+                    trailing={<span className="text-sm font-semibold text-warning">{formatCurrency(o.remaining)}</span>}
+                  />
+                ))}
+              </MobileList>
+            )}
           </CardContent>
         </Card>
       </div>
