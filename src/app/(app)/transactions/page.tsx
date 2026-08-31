@@ -9,6 +9,7 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
 import { MobileList, ListRow } from "@/components/ui/data-list";
+import { RowActionsSheet } from "@/components/row-actions-sheet";
 import { ListToolbar } from "@/components/list-toolbar";
 import { TransactionForm } from "@/components/transactions/transaction-form";
 import { TransactionRowActions } from "@/components/transactions/row-actions";
@@ -138,7 +139,9 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
                 trailing={<span className="text-sm font-semibold text-success">{formatCurrency(tx.amount)}</span>}
                 meta={label(tx.status || "completed", locale)}
                 actions={
-                  <TransactionRowActions id={String(tx._id)} deleteAction={deleteTransaction.bind(null, String(tx._id))} />
+                  <RowActionsSheet>
+                    <TransactionRowActions stacked id={String(tx._id)} deleteAction={deleteTransaction.bind(null, String(tx._id))} />
+                  </RowActionsSheet>
                 }
               />
             ))}

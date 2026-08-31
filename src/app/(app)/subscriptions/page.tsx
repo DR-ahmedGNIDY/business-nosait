@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge, Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
 import { MobileList, ListRow } from "@/components/ui/data-list";
+import { RowActionsSheet } from "@/components/row-actions-sheet";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { SubRowActions } from "@/components/subscriptions/row-actions";
@@ -106,12 +107,15 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
                   }
                   meta={`${formatCurrency(s.amount)} · ${formatDate(s.renewalDate)}`}
                   actions={
-                    <SubRowActions
-                      collected={s.collected}
-                      onCollect={collectSubscription.bind(null, String(s._id))}
-                      onRenew={renewSubscription.bind(null, String(s._id))}
-                      onDelete={deleteSubscription.bind(null, String(s._id))}
-                    />
+                    <RowActionsSheet title={s.title}>
+                      <SubRowActions
+                        stacked
+                        collected={s.collected}
+                        onCollect={collectSubscription.bind(null, String(s._id))}
+                        onRenew={renewSubscription.bind(null, String(s._id))}
+                        onDelete={deleteSubscription.bind(null, String(s._id))}
+                      />
+                    </RowActionsSheet>
                   }
                 />
               );

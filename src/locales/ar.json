@@ -64,7 +64,8 @@
     "toggleTheme": "تبديل السمة",
     "toggleLanguage": "تبديل اللغة",
     "allTime": "كل الوقت",
-    "allClients": "كل العملاء"
+    "allClients": "كل العملاء",
+    "view": "عرض"
   },
   "header": {
     "searchPlaceholder": "ابحث عن العملاء والمشاريع والعقود…"
