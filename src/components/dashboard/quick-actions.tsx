@@ -6,13 +6,13 @@ import { getT } from "@/lib/i18n-server";
  * The three things people create most often, one tap from the dashboard.
  *
  * Expenses have no /new route — they are added through the inline form at the
- * top of /expenses — so that tile links to the form's anchor instead of a
- * page that does not exist.
+ * top of /expenses — so that tile carries a query param the page reads to
+ * scroll to the form and focus it.
  */
 const ACTIONS = [
   { key: "clients.new", href: "/clients/new", icon: Users, tone: "text-accent bg-accent/10" },
   { key: "projects.new", href: "/projects/new", icon: FolderKanban, tone: "text-primary bg-primary/10" },
-  { key: "expenses.new", href: "/expenses#add-expense", icon: Receipt, tone: "text-danger bg-danger/10" },
+  { key: "expenses.new", href: "/expenses?add=1", icon: Receipt, tone: "text-danger bg-danger/10" },
 ] as const;
 
 export async function QuickActions() {
