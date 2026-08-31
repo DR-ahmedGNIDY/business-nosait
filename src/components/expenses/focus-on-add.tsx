@@ -8,9 +8,14 @@ import { useSearchParams } from "next/navigation";
  * "New expense" tile.
  *
  * A `#add-expense` fragment does not survive the App Router — it is dropped on
- * hydration, so the tile just landed at the top of the page — hence a query
- * param, which does. Focusing the first field also raises the keyboard, so the
- * tile behaves like the "new" pages the other quick actions open.
+ * hydration — hence a query param, which does.
+ *
+ * The scroll has to wait for the route enter animation: while `.page-enter` is
+ * still running its translateX, scrollIntoView computes against a transformed
+ * ancestor and lands on the wrong offset (in practice, it did not scroll at
+ * all). Awaiting that one element's animations is precise, and only its own —
+ * `document.getAnimations()` would include infinite ones like the skeleton
+ * pulse and never settle.
  */
 export function FocusOnAdd({ targetId }: { targetId: string }) {
   const params = useSearchParams();
@@ -18,11 +23,30 @@ export function FocusOnAdd({ targetId }: { targetId: string }) {
 
   useEffect(() => {
     if (!wants) return;
-    const el = document.getElementById(targetId);
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    el.querySelector<HTMLInputElement>("input, select, textarea")?.focus({ preventScroll: true });
+    let cancelled = false;
+
+    async function run() {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+
+      const host = el.closest<HTMLElement>(".page-enter");
+      const running = host?.getAnimations?.() ?? [];
+      // Never block on the animation for longer than it should ever take.
+      await Promise.race([
+        Promise.allSettled(running.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 500)),
+      ]);
+      if (cancelled) return;
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      el.querySelector<HTMLInputElement>("input, select, textarea")?.focus({ preventScroll: true });
+    }
+
+    run();
+    return () => {
+      cancelled = true;
+    };
   }, [wants, targetId]);
 
   return null;
