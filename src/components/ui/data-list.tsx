@@ -79,14 +79,20 @@ export function ListRow({
     );
   }
 
+  // The vertical padding lives on the children, not the row: with it on the
+  // row the link only wrapped its own text and gave a 41px tap target inside a
+  // 65px row. `self-stretch` + `py-3` makes the link the full row height.
   return (
-    <div className="flex min-h-[64px] items-center gap-3 px-4 py-3">
+    <div className="flex min-h-[64px] items-center gap-3 px-4">
       {href ? (
-        <Link href={href} className="flex min-w-0 flex-1 items-center gap-3 transition-colors active:opacity-60">
+        <Link
+          href={href}
+          className="flex min-w-0 flex-1 items-center gap-3 self-stretch py-3 transition-colors active:opacity-60"
+        >
           {body}
         </Link>
       ) : (
-        body
+        <div className="flex min-w-0 flex-1 items-center gap-3 self-stretch py-3">{body}</div>
       )}
       {actions && <div className="shrink-0">{actions}</div>}
     </div>
