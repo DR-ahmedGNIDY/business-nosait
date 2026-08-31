@@ -6,7 +6,6 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Table, THead, TR, TH, TD } from "@/components/ui/table";
 import { MobileList, ListRow } from "@/components/ui/data-list";
-import { RowActionsSheet } from "@/components/row-actions-sheet";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { ExpenseForm } from "@/components/expenses/expense-form";
@@ -90,11 +89,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
                       subtitle={`${label(e.category, locale)} · ${label(e.method, locale)}`}
                       trailing={<span className="text-sm font-semibold text-danger">{formatCurrency(e.amount)}</span>}
                       meta={formatDate(e.date)}
-                      actions={
-                        <RowActionsSheet title={e.title}>
-                          <RowDelete stacked action={deleteExpense.bind(null, String(e._id))} />
-                        </RowActionsSheet>
-                      }
+                      actions={<RowDelete action={deleteExpense.bind(null, String(e._id))} />}
                     />
                   ))}
                 </MobileList>

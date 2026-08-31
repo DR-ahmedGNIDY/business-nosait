@@ -65,7 +65,11 @@
     "toggleLanguage": "تبديل اللغة",
     "allTime": "كل الوقت",
     "allClients": "كل العملاء",
-    "view": "عرض"
+    "view": "عرض",
+    "export": "تصدير",
+    "deleteConfirmTitle": "حذف هذا العنصر؟",
+    "deleteConfirmBody": "لا يمكن التراجع عن هذا الإجراء.",
+    "deleting": "جارٍ الحذف…"
   },
   "header": {
     "searchPlaceholder": "ابحث عن العملاء والمشاريع والعقود…"

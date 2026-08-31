@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, Select } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { FormActions } from "@/components/ui/form-actions";
 import { CURRENCIES } from "@/lib/constants";
 import { useT } from "@/components/i18n-provider";
 
@@ -18,9 +19,9 @@ export function SettingsForm({ action, defaults = {} }: { action: (fd: FormData)
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2"><Label>{t("settings.businessName")}</Label><Input name="businessName" defaultValue={defaults.businessName || "Nosait Business"} /></div>
           <div><Label>{t("settings.logo")}</Label><Input name="logo" defaultValue={defaults.logo} placeholder="https://…" /></div>
-          <div><Label>{t("settings.whatsapp")}</Label><Input name="whatsapp" defaultValue={defaults.whatsapp} placeholder="201000000000" /></div>
-          <div><Label>{t("settings.email")}</Label><Input name="email" type="email" defaultValue={defaults.email} /></div>
-          <div><Label>{t("settings.phone")}</Label><Input name="phone" defaultValue={defaults.phone} /></div>
+          <div><Label>{t("settings.whatsapp")}</Label><Input name="whatsapp" type="tel" autoComplete="tel" defaultValue={defaults.whatsapp} placeholder="201000000000" /></div>
+          <div><Label>{t("settings.email")}</Label><Input name="email" type="email" inputMode="email" autoComplete="email" defaultValue={defaults.email} /></div>
+          <div><Label>{t("settings.phone")}</Label><Input name="phone" type="tel" autoComplete="tel" defaultValue={defaults.phone} /></div>
           <div className="sm:col-span-2"><Label>{t("settings.address")}</Label><Textarea name="address" defaultValue={defaults.address} /></div>
         </CardContent>
       </Card>
@@ -50,7 +51,9 @@ export function SettingsForm({ action, defaults = {} }: { action: (fd: FormData)
         </CardContent>
       </Card>
 
-      <Button type="submit" disabled={pending}>{pending ? t("common.saving") : t("settings.save")}</Button>
+      <FormActions>
+        <Button type="submit" disabled={pending}>{pending ? t("common.saving") : t("settings.save")}</Button>
+      </FormActions>
     </form>
   );
 }

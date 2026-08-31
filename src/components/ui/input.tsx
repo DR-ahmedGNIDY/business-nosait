@@ -2,9 +2,13 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, type, ...props }, ref) => (
+  ({ className, type, inputMode, ...props }, ref) => (
     <input
       type={type}
+      // A bare type="number" opens the full keyboard with a numeric row on
+      // iOS; inputMode="decimal" opens the compact decimal keypad instead.
+      // An explicit inputMode from the call site still wins.
+      inputMode={inputMode ?? (type === "number" ? "decimal" : undefined)}
       ref={ref}
       className={cn(
         "flex h-11 w-full rounded-md border border-input bg-card px-3 py-2 text-base shadow-soft transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 lg:h-10 lg:text-sm",

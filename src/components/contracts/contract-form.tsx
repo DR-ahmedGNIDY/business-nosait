@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, Select } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { FormActions } from "@/components/ui/form-actions";
 import { CONTRACT_TEMPLATE, CONTRACT_STATUS } from "@/lib/constants";
 import { CONTRACT_TEMPLATES } from "@/lib/contract-templates";
 
@@ -78,9 +79,9 @@ export function ContractForm({ action, clients, business, defaults = {}, submitL
             <Textarea name="terms" value={terms} onChange={(e) => setTerms(e.target.value)} className="min-h-[280px] font-mono text-xs" />
           </div>
           {error && <p className="text-sm text-danger sm:col-span-2">{error}</p>}
-          <div className="sm:col-span-2">
+          <FormActions className="sm:col-span-2">
             <Button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</Button>
-          </div>
+          </FormActions>
         </CardContent>
       </Card>
     </form>

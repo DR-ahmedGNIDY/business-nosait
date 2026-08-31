@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, Select } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { FormActions } from "@/components/ui/form-actions";
 import { PROJECT_STATUS, PROJECT_CATEGORY } from "@/lib/constants";
 
 interface Props {
@@ -71,9 +72,9 @@ export function ProjectForm({ action, clients, defaults = {}, submitLabel = "Sav
             <Textarea name="description" defaultValue={defaults.description} />
           </div>
           {error && <p className="text-sm text-danger sm:col-span-2">{error}</p>}
-          <div className="sm:col-span-2">
+          <FormActions className="sm:col-span-2">
             <Button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</Button>
-          </div>
+          </FormActions>
         </CardContent>
       </Card>
     </form>

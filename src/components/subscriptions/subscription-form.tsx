@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { FormActions } from "@/components/ui/form-actions";
 import { SUBSCRIPTION_TYPE, SUBSCRIPTION_STATUS } from "@/lib/constants";
 
 interface Props {
@@ -62,9 +63,9 @@ export function SubscriptionForm({ action, clients, defaults = {}, submitLabel =
             <span className="text-sm">Already collected</span>
           </label>
           {error && <p className="text-sm text-danger sm:col-span-2">{error}</p>}
-          <div className="sm:col-span-2">
+          <FormActions className="sm:col-span-2">
             <Button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</Button>
-          </div>
+          </FormActions>
         </CardContent>
       </Card>
     </form>

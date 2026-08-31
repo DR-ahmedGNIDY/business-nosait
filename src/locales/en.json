@@ -65,7 +65,11 @@
     "toggleLanguage": "Toggle language",
     "allTime": "All time",
     "allClients": "All clients",
-    "view": "View"
+    "view": "View",
+    "export": "Export",
+    "deleteConfirmTitle": "Delete this item?",
+    "deleteConfirmBody": "This cannot be undone.",
+    "deleting": "Deleting…"
   },
   "header": {
     "searchPlaceholder": "Search clients, projects, contracts…"

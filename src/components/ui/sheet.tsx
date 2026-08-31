@@ -25,14 +25,22 @@ export function Sheet({
   const startY = React.useRef<number | null>(null);
 
   // Escape closes, and the body is locked so the page behind cannot scroll.
+  //
+  // The panel is `lg:hidden`, but CSS alone does not stop the effects: a
+  // caller that also has a desktop confirm (DeleteButton, RowDelete) opens
+  // this at every width, and locking the body for an invisible sheet would
+  // freeze the desktop page. So the lock is gated on the same breakpoint.
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
+
+    const visible = !window.matchMedia("(min-width: 1024px)").matches;
+    const prevOverflow = document.body.style.overflow;
+    if (visible) document.body.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = prevOverflow;
+      if (visible) document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [open, onClose]);
