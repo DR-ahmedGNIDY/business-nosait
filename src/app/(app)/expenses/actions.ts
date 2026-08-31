@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
@@ -28,6 +29,13 @@ export async function createExpense(formData: FormData) {
   revalidatePath("/reports");
   revalidatePath("/dashboard");
   return { ok: true };
+}
+
+/** Same as createExpense, but returns to the list — used by /expenses/new. */
+export async function createExpenseAndReturn(formData: FormData) {
+  const res = await createExpense(formData);
+  if (res?.error) return res;
+  redirect("/expenses");
 }
 
 export async function deleteExpense(id: string) {

@@ -9,7 +9,6 @@ import { MobileList, ListRow } from "@/components/ui/data-list";
 import { ListToolbar } from "@/components/list-toolbar";
 import { ExportMenu } from "@/components/export-menu";
 import { ExpenseForm } from "@/components/expenses/expense-form";
-import { FocusOnAdd } from "@/components/expenses/focus-on-add";
 import { CategoryPie } from "@/components/dashboard/charts";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { RowDelete } from "@/components/row-delete";
@@ -51,7 +50,6 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       </div>
 
       <ExpenseForm action={createExpense} />
-      <FocusOnAdd targetId="add-expense" />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
