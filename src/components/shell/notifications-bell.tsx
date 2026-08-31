@@ -38,10 +38,17 @@ export function NotificationsBell() {
 
   return (
     <div className="relative">
-      <button onClick={() => setOpen((v) => !v)} className="relative flex h-9 w-9 items-center justify-center rounded-md hover:bg-muted" title="Notifications">
-        <Bell className="h-[18px] w-[18px]" />
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="relative flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90 lg:h-9 lg:w-9 lg:rounded-md lg:hover:bg-muted"
+        title="Notifications"
+      >
+        <Bell className="h-5 w-5 lg:h-[18px] lg:w-[18px]" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">
+          <span
+            dir="ltr"
+            className="absolute end-0.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white lg:-end-0.5 lg:-top-0.5"
+          >
             {unread > 9 ? "9+" : unread}
           </span>
         )}
