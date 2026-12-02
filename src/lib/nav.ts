@@ -44,7 +44,7 @@ export const NAV_GROUPS = ["Overview", "Manage", "Finance", "System"];
  * Keep this at four — five items plus "More" is where labels start truncating
  * on a 360px screen.
  */
-export const PRIMARY_NAV_KEYS = ["dashboard", "clients", "projects", "transactions"] as const;
+export const PRIMARY_NAV_KEYS = ["dashboard", "clients", "projects", "subscriptions"] as const;
 
 export const PRIMARY_NAV: NavItem[] = PRIMARY_NAV_KEYS.map(
   (key) => NAV.find((n) => n.key === key)!

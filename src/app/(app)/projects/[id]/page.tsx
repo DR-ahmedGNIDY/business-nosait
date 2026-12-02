@@ -25,7 +25,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
   await connectDB();
   const project = await Project.findById(id).lean<any>();
   if (!project) notFound();
-  const client = await Client.findById(project.clientId).lean<any>();
+  const client = project.clientId ? await Client.findById(project.clientId).lean<any>() : null;
   const payments = await Transaction.find({ projectId: id, source: "project" }).sort({ date: -1 }).lean<any[]>();
 
   const profit = (project.paidAmount || 0) - (project.cost || 0);

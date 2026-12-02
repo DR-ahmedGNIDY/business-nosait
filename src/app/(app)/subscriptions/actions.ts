@@ -7,6 +7,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Subscription } from "@/models/Subscription";
+import { Client } from "@/models/Client";
 import { subscriptionSchema } from "@/lib/validations";
 import { createTransaction } from "@/lib/ledger";
 import { logActivity, notify } from "@/lib/activity";
@@ -15,6 +16,21 @@ import { currentUserLabel } from "@/lib/session";
 async function requireSession() {
   const session = await getServerSession(authOptions);
   if (!session) throw new Error("Unauthorized");
+}
+
+/**
+ * The form offers three choices: an existing client, a brand-new one typed
+ * inline, or none at all. A typed name wins and creates the client record;
+ * otherwise the picked id (or undefined) is used as-is.
+ */
+async function resolveClientId(clientId?: string, newClientName?: string) {
+  const name = newClientName?.trim();
+  if (name) {
+    const client = await Client.create({ name });
+    await logActivity({ action: "create", entity: "Client", entityId: String(client._id), description: `Added client ${client.name}` });
+    return client._id;
+  }
+  return clientId || undefined;
 }
 
 function normalize(fd: FormData) {
@@ -28,8 +44,13 @@ export async function createSubscription(formData: FormData) {
   const parsed = normalize(formData);
   if (!parsed.success) return { error: parsed.error.errors[0]?.message || "Invalid input" };
   await connectDB();
-  const { renewalDate, projectId, ...rest } = parsed.data;
-  const sub = await Subscription.create({ ...rest, projectId: projectId || undefined, renewalDate: new Date(renewalDate) });
+  const { renewalDate, projectId, clientId, newClientName, ...rest } = parsed.data;
+  const sub = await Subscription.create({
+    ...rest,
+    clientId: await resolveClientId(clientId, newClientName),
+    projectId: projectId || undefined,
+    renewalDate: new Date(renewalDate),
+  });
   await logActivity({ action: "create", entity: "Subscription", entityId: String(sub._id), description: `Created subscription ${sub.title}` });
   revalidatePath("/subscriptions");
   redirect("/subscriptions");
@@ -41,8 +62,13 @@ export async function updateSubscription(id: string, formData: FormData) {
   const parsed = normalize(formData);
   if (!parsed.success) return { error: parsed.error.errors[0]?.message || "Invalid input" };
   await connectDB();
-  const { renewalDate, projectId, ...rest } = parsed.data;
-  await Subscription.findByIdAndUpdate(id, { ...rest, projectId: projectId || undefined, renewalDate: new Date(renewalDate) });
+  const { renewalDate, projectId, clientId, newClientName, ...rest } = parsed.data;
+  await Subscription.findByIdAndUpdate(id, {
+    ...rest,
+    clientId: await resolveClientId(clientId, newClientName),
+    projectId: projectId || undefined,
+    renewalDate: new Date(renewalDate),
+  });
   await logActivity({ action: "update", entity: "Subscription", entityId: id, description: `Updated subscription` });
   revalidatePath("/subscriptions");
   redirect("/subscriptions");

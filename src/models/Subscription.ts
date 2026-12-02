@@ -4,7 +4,8 @@ import { SUBSCRIPTION_TYPE, SUBSCRIPTION_STATUS, REMINDER_DAYS } from "@/lib/con
 export interface ISubscription {
   _id: string;
   title: string;
-  clientId: mongoose.Types.ObjectId;
+  /** Optional: a subscription can be tracked without a client record. */
+  clientId?: mongoose.Types.ObjectId;
   projectId?: mongoose.Types.ObjectId;
   type: (typeof SUBSCRIPTION_TYPE)[number];
   amount: number;
@@ -20,7 +21,7 @@ export interface ISubscription {
 const SubscriptionSchema = new Schema<ISubscription>(
   {
     title: { type: String, required: true, trim: true },
-    clientId: { type: Schema.Types.ObjectId, ref: "Client", required: true },
+    clientId: { type: Schema.Types.ObjectId, ref: "Client" },
     projectId: { type: Schema.Types.ObjectId, ref: "Project" },
     type: { type: String, enum: SUBSCRIPTION_TYPE, default: "yearly" },
     amount: { type: Number, required: true, default: 0 },

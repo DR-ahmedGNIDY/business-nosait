@@ -18,7 +18,10 @@ export const clientSchema = z.object({
 
 export const projectSchema = z.object({
   title: z.string().min(2, "Title is required"),
-  clientId: z.string().min(1, "Client is required"),
+  // A project may stand on its own: the client is optional, and a brand-new
+  // one can be typed straight into the form (see `newClientName`).
+  clientId: z.string().optional(),
+  newClientName: z.string().optional(),
   price: z.coerce.number().min(0),
   cost: z.coerce.number().min(0).default(0),
   status: z.enum(PROJECT_STATUS).default("pending"),
@@ -31,12 +34,16 @@ export const projectSchema = z.object({
 export const paymentSchema = z.object({
   amount: z.coerce.number().positive(),
   method: z.enum(PAYMENT_METHOD).default("cash"),
+  // The day the money actually arrived. Revenue is reported in the month of
+  // this date, so a payment entered late still lands in its real month.
+  date: z.string().optional(),
   note: z.string().optional(),
 });
 
 export const subscriptionSchema = z.object({
   title: z.string().min(2),
-  clientId: z.string().min(1),
+  clientId: z.string().optional(),
+  newClientName: z.string().optional(),
   projectId: z.string().optional(),
   type: z.enum(SUBSCRIPTION_TYPE).default("yearly"),
   amount: z.coerce.number().min(0),

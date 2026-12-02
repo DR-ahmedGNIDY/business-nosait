@@ -11,7 +11,8 @@ export interface IProjectPayment {
 export interface IProject {
   _id: string;
   title: string;
-  clientId: mongoose.Types.ObjectId;
+  /** Optional: a project can exist before (or without) a client record. */
+  clientId?: mongoose.Types.ObjectId;
   price: number;
   paidAmount: number;
   remainingAmount: number;
@@ -39,7 +40,7 @@ const PaymentSchema = new Schema<IProjectPayment>(
 const ProjectSchema = new Schema<IProject>(
   {
     title: { type: String, required: true, trim: true },
-    clientId: { type: Schema.Types.ObjectId, ref: "Client", required: true },
+    clientId: { type: Schema.Types.ObjectId, ref: "Client" },
     price: { type: Number, required: true, default: 0 },
     paidAmount: { type: Number, default: 0 },
     remainingAmount: { type: Number, default: 0 },

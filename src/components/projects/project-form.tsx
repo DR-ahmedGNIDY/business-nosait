@@ -19,9 +19,14 @@ function toDateInput(v?: string) {
   return v ? new Date(v).toISOString().slice(0, 10) : "";
 }
 
+/** Sentinel option that swaps the client picker for a free-text name field. */
+const NEW_CLIENT = "__new__";
+
 export function ProjectForm({ action, clients, defaults = {}, submitLabel = "Save project" }: Props) {
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [clientChoice, setClientChoice] = useState<string>(defaults.clientId || "");
+  const addingClient = clientChoice === NEW_CLIENT;
 
   return (
     <form action={(fd) => start(async () => { setError(null); const r = await action(fd); if (r?.error) { setError(r.error); toast.error(r.error); } })}>
@@ -32,11 +37,23 @@ export function ProjectForm({ action, clients, defaults = {}, submitLabel = "Sav
             <Input name="title" defaultValue={defaults.title} required />
           </div>
           <div>
-            <Label>Client *</Label>
-            <Select name="clientId" defaultValue={defaults.clientId} required>
-              <option value="">Select client…</option>
+            <Label>Client (optional)</Label>
+            <Select value={clientChoice} onChange={(e) => setClientChoice(e.target.value)}>
+              <option value="">No client</option>
               {clients.map((c) => (<option key={c._id} value={c._id}>{c.name}</option>))}
+              <option value={NEW_CLIENT}>＋ New client…</option>
             </Select>
+            {/* Only one of the two reaches the server: an existing id, or a name to create. */}
+            <input type="hidden" name="clientId" value={addingClient ? "" : clientChoice} />
+            {addingClient && (
+              <Input
+                name="newClientName"
+                className="mt-2"
+                placeholder="New client name"
+                autoFocus
+                required
+              />
+            )}
           </div>
           <div>
             <Label>Category</Label>

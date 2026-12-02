@@ -18,7 +18,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   const project = await Project.findById(id).lean<any>();
   if (!project) notFound();
   const clients = JSON.parse(JSON.stringify(await Client.find().select("name").sort({ name: 1 }).lean()));
-  const defaults = JSON.parse(JSON.stringify({ ...project, clientId: String(project.clientId) }));
+  const defaults = JSON.parse(JSON.stringify({ ...project, clientId: project.clientId ? String(project.clientId) : "" }));
 
   return (
     <div className="mx-auto max-w-3xl">
