@@ -9,7 +9,8 @@ import { connectDB } from "@/lib/db";
 import { Subscription } from "@/models/Subscription";
 import { Client } from "@/models/Client";
 import { subscriptionSchema } from "@/lib/validations";
-import { createTransaction } from "@/lib/ledger";
+import { Transaction } from "@/models/Transaction";
+import { createTransaction, softDeleteTransaction } from "@/lib/ledger";
 import { logActivity, notify } from "@/lib/activity";
 import { currentUserLabel } from "@/lib/session";
 
@@ -33,6 +34,55 @@ async function resolveClientId(clientId?: string, newClientName?: string) {
   return clientId || undefined;
 }
 
+/**
+ * `collected` is only a projection of the ledger (see syncSubscriptionCollected),
+ * so ticking the box on the form has to record a real transaction. Writing the
+ * flag on its own used to leave the subscription reading "collected" while
+ * subscription revenue stayed empty and the Collect button was hidden, with no
+ * way back. Unticking reverses the collection the same way.
+ */
+async function applyCollected(sub: any, collected: boolean) {
+  const amount = sub.amount || 0;
+
+  // Nothing to book for a zero-amount subscription: honour the flag as typed.
+  if (amount <= 0) {
+    if (sub.collected !== collected) {
+      sub.collected = collected;
+      await sub.save();
+    }
+    return;
+  }
+
+  const paid = await Transaction.find({ subscriptionId: sub._id, source: "subscription", status: "completed", deletedAt: null });
+  const total = paid.reduce((s: number, t: any) => s + (t.amount || 0), 0);
+
+  if (collected && total < amount) {
+    const doc = await createTransaction({
+      title: `Subscription — ${sub.title}`,
+      amount: amount - total,
+      method: "cash",
+      source: "subscription",
+      type: "income",
+      clientId: sub.clientId,
+      subscriptionId: sub._id,
+      createdBy: await currentUserLabel(),
+    });
+    await logActivity({ action: "collect", entity: "Subscription", entityId: String(sub._id), description: `Collected ${doc.referenceNumber} — ${sub.title}` });
+  } else if (!collected && paid.length) {
+    for (const t of paid) await softDeleteTransaction(String(t._id));
+    await logActivity({ action: "update", entity: "Subscription", entityId: String(sub._id), description: `Reversed collection of ${sub.title}` });
+  }
+}
+
+/** Revenue moved, so every surface that reports it has to be refreshed. */
+function revalidateRevenue() {
+  revalidatePath("/subscriptions");
+  revalidatePath("/transactions");
+  revalidatePath("/clients");
+  revalidatePath("/reports");
+  revalidatePath("/dashboard");
+}
+
 function normalize(fd: FormData) {
   const raw = Object.fromEntries(fd) as Record<string, any>;
   raw.collected = fd.get("collected") === "on" || fd.get("collected") === "true";
@@ -44,15 +94,17 @@ export async function createSubscription(formData: FormData) {
   const parsed = normalize(formData);
   if (!parsed.success) return { error: parsed.error.errors[0]?.message || "Invalid input" };
   await connectDB();
-  const { renewalDate, projectId, clientId, newClientName, ...rest } = parsed.data;
+  const { renewalDate, projectId, clientId, newClientName, collected, ...rest } = parsed.data;
   const sub = await Subscription.create({
     ...rest,
     clientId: await resolveClientId(clientId, newClientName),
     projectId: projectId || undefined,
     renewalDate: new Date(renewalDate),
+    collected: false, // set by applyCollected, from the ledger
   });
   await logActivity({ action: "create", entity: "Subscription", entityId: String(sub._id), description: `Created subscription ${sub.title}` });
-  revalidatePath("/subscriptions");
+  await applyCollected(sub, collected);
+  revalidateRevenue();
   redirect("/subscriptions");
 }
 
@@ -62,15 +114,18 @@ export async function updateSubscription(id: string, formData: FormData) {
   const parsed = normalize(formData);
   if (!parsed.success) return { error: parsed.error.errors[0]?.message || "Invalid input" };
   await connectDB();
-  const { renewalDate, projectId, clientId, newClientName, ...rest } = parsed.data;
-  await Subscription.findByIdAndUpdate(id, {
-    ...rest,
+  const { renewalDate, projectId, clientId, newClientName, collected, ...rest } = parsed.data;
+  const sub = await Subscription.findById(id);
+  if (!sub) return { error: "Not found" };
+  Object.assign(sub, rest, {
     clientId: await resolveClientId(clientId, newClientName),
     projectId: projectId || undefined,
     renewalDate: new Date(renewalDate),
   });
+  await sub.save();
   await logActivity({ action: "update", entity: "Subscription", entityId: id, description: `Updated subscription` });
-  revalidatePath("/subscriptions");
+  await applyCollected(sub, collected);
+  revalidateRevenue();
   redirect("/subscriptions");
 }
 
